@@ -8,13 +8,27 @@ const EmpCreate = () => {
   const [phone, setPhone] = useState("");
   const [active, setActive] = useState(true);
   const [validation, setValidation] = useState(false);
+  const [birthdate, setBirthdate] = useState("");
+  const [sex, setSex] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const empdata = { id, name, email, phone, active };
 
-    fetch("http://localhost:8000/employee", {
+    if (name.trim() === "") {
+      alert("이름을 입력해주세요.");
+      return;
+    } else if (email.trim() === "") {
+      alert("이메일을 입력해주세요.");
+      return;
+    } else if (phone.trim() === "") {
+      alert("전화번호를 입력해주세요.");
+      return;
+    }
+
+    const empdata = { id, name, birthdate, sex, email, phone, active };
+
+    fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(empdata),
@@ -54,7 +68,7 @@ const EmpCreate = () => {
                       <label>Name</label>
                       <input
                         onMouseDown={(e) => setValidation(true)}
-                        required
+                        //required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="form-control"
@@ -66,9 +80,59 @@ const EmpCreate = () => {
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
+                      <label>Birthdate</label>
+                      <input
+                        type="date"
+                        value={birthdate}
+                        //required
+                        onChange={(e) => setBirthdate(e.target.value)}
+                        className="form-control"
+                      ></input>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>Sex</label>
+                      <div>
+                        <div className="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            id="male"
+                            name="sex"
+                            value="Male"
+                            checked={sex === "Male"}
+                            onChange={(e) => setSex(e.target.value)}
+                            className="form-check-input"
+                            //required
+                          />
+                          <label className="form-check-label" htmlFor="male">
+                            남성
+                          </label>
+                        </div>
+                        <div className="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            id="female"
+                            name="sex"
+                            value="Female"
+                            checked={sex === "Female"}
+                            onChange={(e) => setSex(e.target.value)}
+                            className="form-check-input"
+                            //required
+                          />
+                          <label className="form-check-label" htmlFor="female">
+                            여성
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
                       <label>Email</label>
                       <input
                         value={email}
+                        //required
                         onChange={(e) => setEmail(e.target.value)}
                         className="form-control"
                       ></input>
@@ -79,6 +143,7 @@ const EmpCreate = () => {
                       <label>Phone</label>
                       <input
                         value={phone}
+                        //required
                         onChange={(e) => setPhone(e.target.value)}
                         className="form-control"
                       ></input>
@@ -97,7 +162,7 @@ const EmpCreate = () => {
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
-                      <button className="btn btn-success" type="submit">
+                      <button className="btn btn-warning" type="submit">
                         Save
                       </button>
                       <Link to="/" className="btn btn-danger">

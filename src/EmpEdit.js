@@ -6,7 +6,7 @@ const EmpEdit = () => {
   //const [empdata, setEmpdata] = useState({});
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee/" + empid)
+    fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee/" + empid)
       .then((res) => {
         return res.json();
       })
@@ -16,11 +16,13 @@ const EmpEdit = () => {
         setEmail(resp.email);
         setPhone(resp.phone);
         setActive(resp.active);
+        setBirthdate(resp.birthdate || "");
+        setSex(resp.sex || "");
       })
       .catch((err) => {
         console.log(err.message);
       });
-  }, []);
+  }, [empid]);
   const [id, setId] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,12 +30,26 @@ const EmpEdit = () => {
   const [active, setActive] = useState(true);
   const [validation, setValidation] = useState(false);
   const navigate = useNavigate();
+  const [birthdate, setBirthdate] = useState("");
+  const [sex, setSex] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const empdata = { id, name, email, phone, active };
 
-    fetch("http://localhost:8000/employee/" + empid, {
+    if (name.trim() === "") {
+      alert("이름을 입력해주세요.");
+      return;
+    } else if (email.trim() === "") {
+      alert("이메일을 입력해주세요.");
+      return;
+    } else if (phone.trim() === "") {
+      alert("전화번호를 입력해주세요.");
+      return;
+    }
+
+    const empdata = { id, name, birthdate, sex, email, phone, active };
+
+    fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee/" + empid, {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(empdata),
@@ -72,7 +88,7 @@ const EmpEdit = () => {
                       <label>Name</label>
                       <input
                         onMouseDown={(e) => setValidation(true)}
-                        required
+                        //required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="form-control"
@@ -80,6 +96,55 @@ const EmpEdit = () => {
                       {name.length === 0 && validation && (
                         <span className="text-danger">Enter the name</span>
                       )}
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>Birthdate</label>
+                      <input
+                        onMouseDown={(e) => setValidation(true)}
+                        //required
+                        value={birthdate}
+                        onChange={(e) => setBirthdate(e.target.value)}
+                        className="form-control"
+                      ></input>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="form-group">
+                      <label>Sex</label>
+                      <div>
+                        <div className="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            id="male"
+                            name="sex"
+                            value="Male"
+                            checked={sex === "Male"}
+                            onChange={(e) => setSex(e.target.value)}
+                            className="form-check-input"
+                          //required
+                          />
+                          <label className="form-check-label" htmlFor="male">
+                            남성
+                          </label>
+                        </div>
+                        <div className="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            id="female"
+                            name="sex"
+                            value="Female"
+                            checked={sex === "Female"}
+                            onChange={(e) => setSex(e.target.value)}
+                            className="form-check-input"
+                          //required
+                          />
+                          <label className="form-check-label" htmlFor="female">
+                            여성
+                          </label>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div className="col-lg-12">
@@ -115,7 +180,7 @@ const EmpEdit = () => {
                   </div>
                   <div className="col-lg-12">
                     <div className="form-group">
-                      <button className="btn btn-success" type="submit">
+                      <button className="btn btn-warning" type="submit">
                         Save
                       </button>
                       <Link to="/" className="btn btn-danger">

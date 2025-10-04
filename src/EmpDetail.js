@@ -6,7 +6,7 @@ const EmpDetail = () => {
   const [empdata, setEmpdata] = useState({});
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee/" + empid)
+    fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee/" + empid)
       .then((res) => {
         return res.json();
       })
@@ -16,7 +16,7 @@ const EmpDetail = () => {
       .catch((err) => {
         console.log(err.message);
       });
-  }, []);
+  }, [empid]);
   return (
     <div>
       <div className="card" style={{ textAlign: "left" }}>
@@ -30,6 +30,12 @@ const EmpDetail = () => {
               The Employee name is : <b>{empdata.name}</b> ({empdata.id})
             </h2>
             <h3>Contact Details</h3>
+            <h5>
+              Birth date is : <b>{empdata.birthdate}</b>
+            </h5>
+            <h5>
+              Sex is : <b>{empdata.sex}</b>
+            </h5>
             <h5>
               Email is : <b>{empdata.email}</b>
             </h5>

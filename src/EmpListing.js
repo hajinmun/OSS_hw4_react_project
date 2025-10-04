@@ -14,7 +14,7 @@ const EmpListing = () => {
   };
   const Removefunction = (id) => {
     if (window.confirm("Do you want to remove?")) {
-      fetch("http://localhost:8000/employee/" + id, {
+      fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee/" + id, {
         method: "DELETE",
       })
         .then((res) => {
@@ -28,7 +28,7 @@ const EmpListing = () => {
   };
 
   useEffect(() => {
-    fetch("http://localhost:8000/employee")
+    fetch("https://68db330123ebc87faa323a7c.mockapi.io/employee")
       .then((res) => {
         return res.json();
       })
@@ -47,12 +47,12 @@ const EmpListing = () => {
         </div>
         <div className="card-body">
           <div className="divbtn">
-            <Link to="employee/create" className="btn btn-success">
+            <Link to="employee/create" className="btn btn-warning">
               Add New (+)
             </Link>
           </div>
           <table className="table table-bordered">
-            <thead className="bg-dark text-white">
+            <thead className="bg-secondary text-white">
               <tr>
                 <td>ID</td>
                 <td>Name</td>
@@ -74,7 +74,7 @@ const EmpListing = () => {
                         onClick={() => {
                           LoadEdit(item.id);
                         }}
-                        className="btn btn-success"
+                        className="btn btn-warning"
                       >
                         Edit
                       </a>
@@ -90,7 +90,7 @@ const EmpListing = () => {
                         onClick={() => {
                           LoadDetail(item.id);
                         }}
-                        className="btn btn-primary"
+                        className="btn btn-info"
                       >
                         Details
                       </a>
